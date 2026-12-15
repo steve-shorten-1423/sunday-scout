@@ -1,0 +1,61 @@
+name: Refresh NFL data
+
+on:
+  schedule:
+    # Four times a day. GitHub may start a scheduled run a few minutes late.
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Download nflverse files
+        run: python scripts/refresh_data.py
+      - name: Check the download
+        run: |
+          python scripts/check_data.py
+          node scripts/check_picks.cjs
+      - name: Store the snapshot in the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --staged --quiet; then
+            echo "Data files are unchanged."
+          else
+            git commit -m "Refresh nflverse data"
+            git push || echo "::warning::Could not push refreshed data to main. The site is still published from this run. Allow GitHub Actions to write to the repository under Settings → Actions → General → Workflow permissions → Read and write permissions."
+          fi
+      - name: Assemble the static site
+        run: |
+          mkdir -p _site
+          cp index.html app.js model.js styles.css .nojekyll _site/
+          cp -a data _site/data
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
