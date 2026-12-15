@@ -1,0 +1,117 @@
+{
+  "selectable_seasons": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "stats_seasons": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "injury_seasons": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "sources": {
+    "schedule": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+    "teams": "https://raw.githubusercontent.com/nflverse/nflverse-pbp/master/teams_colors_logos.csv",
+    "stats": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_{season}.csv",
+    "injuries": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_{season}.csv"
+  },
+  "files": {
+    "games.csv": {
+      "bytes": 2195710,
+      "sha256": "1d2d4518de3c31fea80fb04e108e3e886f625e06080e52b744fd3a58ca66da46"
+    },
+    "injuries_2019.csv": {
+      "bytes": 700757,
+      "sha256": "daddfe8e04ddc3a29bce14f362e774fbadfb274c807f1f0fde7b5bf32aaf6cdf"
+    },
+    "injuries_2020.csv": {
+      "bytes": 737474,
+      "sha256": "706cca82824214f6b73ba0c6e537d3ee39766a50c644b8974b9fc28d7518de90"
+    },
+    "injuries_2021.csv": {
+      "bytes": 737083,
+      "sha256": "1049fb9ff0fe7cfcf3ba8bfe1f5a35d3aba985c461c8fb7bf5201735b6d34254"
+    },
+    "injuries_2022.csv": {
+      "bytes": 752433,
+      "sha256": "5f0d60324e597edd1a2ced8540b04e40b51dd440591dd1df11b8d96343387c9e"
+    },
+    "injuries_2023.csv": {
+      "bytes": 738501,
+      "sha256": "16b04e21da5aa3944cfa9c22cafcc84ed7e6d9866eaddf0344e9b8cbf2f63afe"
+    },
+    "injuries_2024.csv": {
+      "bytes": 816989,
+      "sha256": "498bce8e13cb64b2ab9bb0ad6cb81d0a63c2ddb24016c9fc90c2de2126fae449"
+    },
+    "injuries_2025.csv": {
+      "bytes": 696006,
+      "sha256": "873ca1606dd575bd01152508a243ef6b3a0f8f97b90b707217e62ee8c7ceb735"
+    },
+    "injuries_2026.csv": {
+      "bytes": 516813,
+      "sha256": "9a489f1e403ffa3eeed69675bea6c4a0fcdbf6ef5fd51a5830da3278511bfe1b"
+    },
+    "stats_team_week_2018.csv": {
+      "bytes": 215536,
+      "sha256": "9fb91360aedd66794f31cbe1828c9f4bd9b9b69b1c575c88fa563c42be98ca8c"
+    },
+    "stats_team_week_2019.csv": {
+      "bytes": 215472,
+      "sha256": "3644f4b8d2e0ddc16f01f2bc0ac0d64bdca2b0095d8c2f55d9df2f50d06b1426"
+    },
+    "stats_team_week_2020.csv": {
+      "bytes": 216920,
+      "sha256": "573ac2cd37bf316c35f55a2ae602cf03d8190252079b92613575ed7b5d946d9d"
+    },
+    "stats_team_week_2021.csv": {
+      "bytes": 229721,
+      "sha256": "a1ff086d9b220e547b7016ffe4d9090f28cd8c430e48509644e6dcd059c388bf"
+    },
+    "stats_team_week_2022.csv": {
+      "bytes": 228966,
+      "sha256": "388307f15cc7a9b6e2ba87a0822f4096ba8ee2b47ffe39640e87f096815a8750"
+    },
+    "stats_team_week_2023.csv": {
+      "bytes": 229600,
+      "sha256": "484ea1fd31d194177b51f734266c81bd1b32fbcd9e3d6f0bde0dca420fe5b038"
+    },
+    "stats_team_week_2024.csv": {
+      "bytes": 229751,
+      "sha256": "922b9ebdbb99b61b8ea628a9401abfb3083a0e946db63f40ee0a39bab17e8185"
+    },
+    "stats_team_week_2025.csv": {
+      "bytes": 229658,
+      "sha256": "f27f6ae1d97cd606b34f25e653b3e1f590c61b8c4b3a7b4e120fe51e82467064"
+    },
+    "stats_team_week_2026.csv": {
+      "bytes": 168655,
+      "sha256": "53ce287a3d5cb6ea4481aa29ab0fddcff6cc54acadae3b5b6708dcc66ac6a537"
+    },
+    "teams.csv": {
+      "bytes": 18919,
+      "sha256": "4eab559fcf89cb4eaf61cb63a88abc47b01b6c9049187c59f3efe95888c3d048"
+    }
+  }
+}

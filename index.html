@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>Sunday Scout — NFL Matchups</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1 id="page-title">NFL Sunday Scout &bull; Matchup Tracker</h1>
+      <div class="meta-line" id="meta-line">Loading free public data&hellip;</div>
+    </div>
+    <div class="controls">
+      <input id="searchBox" type="search" placeholder="Filter team, city, venue..." aria-label="Filter games">
+      <select id="season" aria-label="Season"></select>
+      <select id="week" aria-label="Week"></select>
+      <button id="refresh" class="icon-button" title="Refresh data" aria-label="Refresh data" type="button">&#8635;</button>
+      <button type="button" class="view-btn active" data-view="matchups" aria-current="page">Matchups</button>
+      <button type="button" class="view-btn" data-view="picks">Picks</button>
+      <button type="button" class="view-btn" data-view="injuries">Injury Report</button>
+    </div>
+  </div>
+
+  <div class="data-note" id="data-note"><span class="note-icon">i</span><span>Connecting to free public data&hellip;</span></div>
+
+  <section id="games-section">
+    <div class="section-heading"><h2 id="slate-title">Loading matchups</h2><div class="game-count" id="game-count">&mdash; GAMES</div></div>
+    <div id="games" class="cards"><div class="loading-card">Loading the schedule<span class="loader"></span></div></div>
+  </section>
+
+  <section id="picks" hidden>
+    <div class="section-heading"><h2 id="picks-title">Suggested picks</h2><div class="game-count" id="picks-count">&mdash;</div></div>
+    <div id="picks-body"><div class="loading-card">Running the pick model<span class="loader"></span></div></div>
+  </section>
+
+  <section id="injuries" hidden>
+    <div class="section-heading"><h2 id="injury-title">Injury report</h2><div class="game-count" id="injury-count">&mdash;</div></div>
+    <div class="injury-toolbar"><div class="injury-filters" role="group" aria-label="Filter by status"><button type="button" class="injury-filter active" data-status="all">All</button><button type="button" class="injury-filter" data-status="out">Out</button><button type="button" class="injury-filter" data-status="doubtful">Doubtful</button><button type="button" class="injury-filter" data-status="questionable">Questionable</button></div><div class="injury-note" id="injury-note"></div></div>
+    <div id="injury-grid" class="injury-grid"><div class="loading-card">Loading injury reports<span class="loader"></span></div></div>
+  </section>
+
+  <footer>Stats, ranks, ATS and road/home records reflect games played before the selected week. Spreads, totals and money lines come from the nflverse schedule feed; sportsbook lines can differ. <a href="https://nflreadr.nflverse.com/articles/nflverse_data_schedule.html" target="_blank" rel="noreferrer">Data update schedule &#8599;</a> &middot; Weather: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo &#8599;</a><span>Built for personal use &middot; No paid API</span></footer>
+</div>
+<dialog id="matchup-dialog" class="matchup-dialog"><button class="close-dialog" aria-label="Close">&times;</button><div id="dialog-content"></div></dialog>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
