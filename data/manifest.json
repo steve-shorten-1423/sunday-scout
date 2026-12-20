@@ -38,8 +38,8 @@
   },
   "files": {
     "games.csv": {
-      "bytes": 2196504,
-      "sha256": "a302408a006b9ef08c92e0924c17b492f8f797d02b9032b5014019beb03b2f98"
+      "bytes": 2196449,
+      "sha256": "ad75dc3de9f6a6bc74dd91a5512d8fbb6df177afa6a3e8ab6aa18ead2c57d523"
     },
     "injuries_2019.csv": {
       "bytes": 700757,
