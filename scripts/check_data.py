@@ -34,8 +34,9 @@ def main():
 
     for season in manifest["stats_seasons"]:
         rows = read_csv(f"stats_team_week_{season}.csv")
-        if not rows or "passing_yards" not in rows[0] or "rushing_yards" not in rows[0]:
-            raise SystemExit(f"Team stats for {season} are empty or missing yardage columns")
+        needed = ("passing_yards", "rushing_yards", "passing_epa", "rushing_epa", "attempts", "sacks_suffered", "carries", "opponent_team")
+        if not rows or any(col not in rows[0] for col in needed):
+            raise SystemExit(f"Team stats for {season} are empty or missing yardage/EPA columns")
     for season in manifest["injury_seasons"]:
         rows = read_csv(f"injuries_{season}.csv")
         if not rows or "report_status" not in rows[0]:
