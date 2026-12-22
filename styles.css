@@ -60,6 +60,10 @@ input::placeholder{color:#6b7280}
 .stats-table th{color:var(--muted);font-size:.78rem;text-transform:uppercase;background:#0f172a}
 .stats-table small{color:var(--muted)}
 .metric-lbl{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+.metric-help{border-bottom:1px dotted #64748b;cursor:help}
+.epa-cell{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats-table td.metric-lbl .metric-help{white-space:nowrap}
+@media(max-width:700px){.stats-table td.metric-lbl .metric-help{white-space:normal}}
 .rank-pill{font-weight:700;padding:1px 6px;border-radius:4px}
 .rank-good{background:rgba(34,197,94,.18);color:#86efac}
 .rank-mid{background:rgba(245,158,11,.15);color:#fde68a}
@@ -132,7 +136,7 @@ footer span{float:right}
 .inj-clear{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--good)}
 .no-injuries{color:var(--muted);font-size:.8rem;font-style:italic;padding:10px 0 2px}
 @media(max-width:1050px){.injury-grid{column-count:1}}
-@media(max-width:700px){.injury-note{text-align:left}.inj-row{grid-template-columns:1fr auto}.inj-row .inj-detail{grid-column:1/2}.inj-row .inj-status{grid-row:1;grid-column:2}.matchup-banner{grid-template-columns:1fr}.vs-badge{display:none}}
+@media(max-width:700px){.injury-note{text-align:left}.inj-row{grid-template-columns:1fr auto}.inj-row .inj-detail{grid-column:1/2}.inj-row .inj-status{grid-row:1;grid-column:2}.matchup-banner{grid-template-columns:1fr}.vs-badge{display:none}.stats-table th,.stats-table td{padding:7px 8px}.metric-lbl{font-size:.7rem;letter-spacing:.02em}}
 
 /* ---- v3: picks ---- */
 .pick-pill{border-color:#334155;color:#cbd5e1}
