@@ -38,8 +38,8 @@
   },
   "files": {
     "games.csv": {
-      "bytes": 2197858,
-      "sha256": "92968a4717967674ecf3a71ebeb6573007159e1ad8454a01dff179ea86faad6d"
+      "bytes": 2197860,
+      "sha256": "49b6aab92f5455b706ee7a781462e563bb8afd86d938251879dae3b6ed0c5a31"
     },
     "injuries_2019.csv": {
       "bytes": 700757,
@@ -70,8 +70,8 @@
       "sha256": "873ca1606dd575bd01152508a243ef6b3a0f8f97b90b707217e62ee8c7ceb735"
     },
     "injuries_2026.csv": {
-      "bytes": 590572,
-      "sha256": "c43663c93bc737a5b5ee20e91fda6b37e2948a34a1cff6e54ec20cd7408f0662"
+      "bytes": 594851,
+      "sha256": "4c7dd159838249d33599a990884f5bd9e559a161def788559f773248bf7220f4"
     },
     "stats_team_week_2018.csv": {
       "bytes": 215536,
