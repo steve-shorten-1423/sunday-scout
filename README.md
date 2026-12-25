@@ -1,6 +1,6 @@
 # Sunday Scout
 
-A free NFL weekly matchup dashboard: week view, matchup details, injury reports, and a picks model. It does not use an API key, a paid service, or a database.
+A free NFL weekly matchup dashboard: week view, matchup details, injury reports, a picks model, and an Odds Board of upcoming sportsbook lines. Matchup stats come from public nflverse files. Live odds come from Oddize and need the `ODDIZE_API_KEY` GitHub Actions secret; the published site reads a saved `data/odds.json` snapshot and does not expose that key.
 
 The public site is [https://steve-shorten-1423.github.io/sunday-scout/](https://steve-shorten-1423.github.io/sunday-scout/). Open that link on a phone or a computer.
 
@@ -10,6 +10,8 @@ GitHub Pages cannot run `server.py`, so the site reads CSV files in [`data/`](da
 
 The schedule file is kept whole (head-to-head uses every season). Team stats and injury reports are limited to the eight seasons in the on-page season menu, plus the prior season the picks model reads. That is what [`scripts/refresh_data.py`](scripts/refresh_data.py) saves.
 
+After the nflverse download, [`scripts/fetch_odds.py`](scripts/fetch_odds.py) calls Oddize (`GET /api/v1/odds/latest`) and writes [`data/odds.json`](data/odds.json) with spreads, totals, and moneylines from DraftKings, FanDuel, BetMGM, Caesars, Bet365, Circa, Pinnacle, BetRivers, theScore Bet, and Bovada, plus a consensus opening line. If the key is missing or Oddize errors, the workflow keeps the previous snapshot or writes an empty file and still publishes.
+
 Game-time weather is requested in the browser from [Open-Meteo](https://open-meteo.com/) (forecast and historical APIs). Both send `Access-Control-Allow-Origin: *`, so the public site does not proxy weather. Open-Meteo is for personal, non-commercial use; the page footer links to it.
 
 While the page is open it reloads the schedule every five minutes. On the public site that schedule changes when the refresh workflow publishes, not every five minutes.
@@ -18,7 +20,7 @@ While the page is open it reloads the schedule every five minutes. On the public
 
 Double-click [Start Sunday Scout.bat](<Start Sunday Scout.bat>). It starts the local server and opens the dashboard. Leave the console window open; press Ctrl+C there to stop it.
 
-`server.py` serves the same `index.html`, `app.js`, `model.js`, and `styles.css` and proxies the nflverse files (and weather) the browser cannot always read directly. The proxy only allows the schedule, team logos, team stats, injury reports, and Open-Meteo. On `localhost` or `127.0.0.1`, the page uses that proxy when it answers, and otherwise reads `data/`. It needs only Python's standard library and an internet connection.
+`server.py` serves the same `index.html`, `app.js`, `model.js`, and `styles.css` and proxies the nflverse files (and weather) the browser cannot always read directly. The proxy only allows the schedule, team logos, team stats, injury reports, and Open-Meteo. It also serves `data/odds.json` (or an empty odds snapshot if that file is absent). On `localhost` or `127.0.0.1`, the page uses that proxy when it answers, and otherwise reads `data/`. It needs only Python's standard library and an internet connection. To refresh local odds, set `ODDIZE_API_KEY` and run `python scripts/fetch_odds.py`.
 
 If PowerShell says `py` is not recognized, run Python using its installed path:
 
@@ -45,5 +47,6 @@ Optional, so each refresh is also saved into `data/` on `main`: **Settings → A
 - Update timing: [nflverse data schedule](https://nflreadr.nflverse.com/articles/nflverse_data_schedule.html)
 - Injury fields: [nflverse injury dictionary](https://nflreadr.nflverse.com/articles/dictionary_injuries.html)
 - Game-time weather: [Open-Meteo](https://open-meteo.com/)
+- Live spreads, totals, and moneylines: [Oddize](https://oddize.com/)
 
-Stats, ranks, and records use games played before the selected week. Spreads and totals come from the nflverse schedule; sportsbook lines can differ. The picks view is a second opinion from that public data, not a recommendation to bet.
+Stats, ranks, and records use games played before the selected week. Spreads and totals on matchup cards come from the nflverse schedule; the Odds Board shows sportsbook lines from Oddize, which can differ. The picks view is a second opinion from that public data, not a recommendation to bet.

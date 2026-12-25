@@ -27,10 +27,15 @@ jobs:
           node-version: "22"
       - name: Download nflverse files
         run: python scripts/refresh_data.py
+      - name: Fetch Oddize odds
+        env:
+          ODDIZE_API_KEY: ${{ secrets.ODDIZE_API_KEY }}
+        run: python scripts/fetch_odds.py
       - name: Check the download
         run: |
           python scripts/check_data.py
           node scripts/check_picks.cjs
+          python scripts/check_odds.py
       - name: Store the snapshot in the repo
         run: |
           git config user.name "github-actions[bot]"
