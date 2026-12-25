@@ -103,7 +103,7 @@ def main():
     manifest_path = DATA / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
-    keep = set(files) | {"manifest.json"}
+    keep = set(files) | {"manifest.json", "odds.json"}
     for path in DATA.iterdir():
         if path.is_file() and path.name not in keep:
             path.unlink()

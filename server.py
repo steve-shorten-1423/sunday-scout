@@ -2,6 +2,7 @@
 
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import sys
 import threading
 from urllib.error import HTTPError, URLError
@@ -11,6 +12,15 @@ import webbrowser
 
 
 ROOT = Path(__file__).resolve().parent
+ODDS_PATH = ROOT / "data" / "odds.json"
+EMPTY_ODDS = {
+    "fetched_at": None,
+    "source": "oddize",
+    "status": "unavailable",
+    "reason": "missing_file",
+    "books": [],
+    "events": [],
+}
 SCHEDULE_URL = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
 TEAMS_URL = "https://raw.githubusercontent.com/nflverse/nflverse-pbp/master/teams_colors_logos.csv"
 STATS_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_{season}.csv"
@@ -22,8 +32,27 @@ class SundayScoutHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def send_odds(self):
+        if ODDS_PATH.is_file():
+            try:
+                content = ODDS_PATH.read_bytes()
+                json.loads(content.decode("utf-8"))
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                content = json.dumps(EMPTY_ODDS).encode("utf-8")
+        else:
+            content = json.dumps(EMPTY_ODDS).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(content)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(content)
+
     def do_GET(self):
         parsed = urlsplit(self.path)
+        if parsed.path in {"/api/odds", "/data/odds.json"}:
+            return self.send_odds()
         if parsed.path == "/api/weather":
             params = parse_qs(parsed.query)
             try:

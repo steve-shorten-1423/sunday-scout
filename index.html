@@ -22,6 +22,7 @@
       <button type="button" class="view-btn active" data-view="matchups" aria-current="page">Matchups</button>
       <button type="button" class="view-btn" data-view="picks">Picks</button>
       <button type="button" class="view-btn" data-view="injuries">Injury Report</button>
+      <button type="button" class="view-btn" data-view="odds">Odds Board</button>
     </div>
   </div>
 
@@ -43,7 +44,20 @@
     <div id="injury-grid" class="injury-grid"><div class="loading-card">Loading injury reports<span class="loader"></span></div></div>
   </section>
 
-  <footer>Stats, ranks, ATS and road/home records reflect games played before the selected week. Spreads, totals and money lines come from the nflverse schedule feed; sportsbook lines can differ. <a href="https://nflreadr.nflverse.com/articles/nflverse_data_schedule.html" target="_blank" rel="noreferrer">Data update schedule &#8599;</a> &middot; Weather: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo &#8599;</a><span>Built for personal use &middot; No paid API</span></footer>
+  <section id="odds" hidden>
+    <div class="section-heading"><h2 id="odds-title">Odds Board</h2><div class="game-count" id="odds-count">&mdash;</div></div>
+    <div class="odds-toolbar">
+      <div class="odds-markets" role="group" aria-label="Odds market">
+        <button type="button" class="odds-market active" data-market="spreads">Spreads</button>
+        <button type="button" class="odds-market" data-market="totals">Totals</button>
+        <button type="button" class="odds-market" data-market="moneylines">Moneylines</button>
+      </div>
+      <div class="odds-updated" id="odds-updated">Odds not loaded yet</div>
+    </div>
+    <div id="odds-body"><div class="loading-card">Loading sportsbook lines<span class="loader"></span></div></div>
+  </section>
+
+  <footer>Stats, ranks, ATS and road/home records reflect games played before the selected week. Spreads, totals and money lines on matchup cards come from the nflverse schedule feed; the Odds Board shows live sportsbook lines from Oddize. <a href="https://nflreadr.nflverse.com/articles/nflverse_data_schedule.html" target="_blank" rel="noreferrer">Data update schedule &#8599;</a> &middot; Weather: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo &#8599;</a> &middot; Odds: <a href="https://oddize.com/" target="_blank" rel="noreferrer">Oddize &#8599;</a><span>Built for personal use</span></footer>
 </div>
 <dialog id="matchup-dialog" class="matchup-dialog"><button class="close-dialog" aria-label="Close">&times;</button><div id="dialog-content"></div></dialog>
 <script src="model.js"></script>

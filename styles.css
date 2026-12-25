@@ -185,3 +185,47 @@ footer span{float:right}
 .drivers-table td{padding:4px 8px;border-bottom:1px solid #1e293b}
 .drivers-table td:last-child,.drivers-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .drivers-total td{font-weight:800;border-top:1px solid var(--border)}
+
+/* ---- Odds Board ---- */
+.wrap.odds-wide{max-width:1680px}
+.odds-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:16px}
+.odds-markets{display:flex;gap:6px;flex-wrap:wrap;background:#0f172a;border:1px solid var(--border);border-radius:999px;padding:4px}
+.odds-market{padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:700;border-color:transparent;background:transparent}
+.odds-market.active{border-color:var(--accent);color:var(--accent);background:rgba(56,189,248,.12)}
+.odds-updated{font-size:.78rem;color:var(--muted)}
+.odds-table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.odds-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.8rem;min-width:1180px}
+.odds-table th,.odds-table td{padding:8px 8px;border-bottom:1px solid #1e293b;text-align:center;vertical-align:middle}
+.odds-table th{background:var(--card-2);color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;position:sticky;top:0;z-index:3}
+.odds-table th.odds-open-h,.odds-table td.odds-open{background:#1c1910;color:#fde68a}
+.odds-table th.odds-open-h{color:#fbbf24}
+.odds-table .sticky-matchup{position:sticky;left:0;z-index:2;text-align:left;min-width:148px;background:var(--card);box-shadow:1px 0 0 var(--border)}
+.odds-table th.sticky-matchup{background:var(--card-2);z-index:4}
+.odds-table .sticky-open{position:sticky;left:148px;z-index:2;box-shadow:1px 0 0 #3f3a22}
+.odds-table th.sticky-open{z-index:4}
+.odds-matchup strong{display:block;white-space:nowrap}
+.odds-sides{display:flex;flex-direction:column;gap:10px;margin-top:6px;color:#cbd5e1;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+.odds-matchup small{display:block;color:var(--muted);font-size:.7rem;margin-top:6px}
+.odds-stack{display:flex;flex-direction:column;gap:4px;min-width:62px}
+.odds-side{display:flex;flex-direction:column;line-height:1.15;padding:3px 4px;border-radius:6px}
+.odds-line{font-weight:800;font-variant-numeric:tabular-nums}
+.odds-price{color:var(--muted);font-size:.72rem;font-variant-numeric:tabular-nums}
+.odds-side.odds-best{background:rgba(34,197,94,.16);box-shadow:inset 0 0 0 1px rgba(34,197,94,.45)}
+.odds-side.odds-best .odds-line,.odds-side.odds-best .odds-price{color:#bbf7d0}
+.odds-missing{color:#64748b;font-size:.9rem}
+.odds-empty{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px 24px;text-align:center;color:var(--muted)}
+.odds-empty p{margin:0 0 12px}
+.odds-jump{margin-top:6px}
+.odds-legend{margin:10px 0 0;font-size:.74rem;color:#6b7280}
+.odds-row:hover td{background:#141d30}
+.odds-row:hover td.odds-open{background:#241f12}
+.odds-row:hover td.sticky-matchup{background:#141d30}
+@media(max-width:900px){
+  .odds-table .sticky-open,
+  .odds-table th.sticky-open{position:static;left:auto;box-shadow:none}
+  .odds-table th.sticky-open{position:sticky;top:0;left:auto}
+}
+@media(max-width:640px){
+  .odds-updated{width:100%}
+  .odds-table .sticky-matchup{min-width:118px}
+}
