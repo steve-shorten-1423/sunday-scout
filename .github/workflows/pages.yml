@@ -26,6 +26,8 @@ jobs:
         run: python scripts/check_data.py
       - name: Check the picks model on week 15
         run: node scripts/check_picks.cjs
+      - name: Check playoff standings and motivation math
+        run: node scripts/check_playoffs.cjs
       - name: Check Oddize odds normalization
         run: python scripts/check_odds.py
 
@@ -50,7 +52,7 @@ jobs:
       - name: Assemble the static site
         run: |
           mkdir -p _site
-          cp index.html app.js model.js styles.css .nojekyll _site/
+          cp index.html app.js model.js playoffs.js styles.css .nojekyll _site/
           cp -a data _site/data
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

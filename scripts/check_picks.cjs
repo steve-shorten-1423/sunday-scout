@@ -5,6 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const { create } = require("../model.js");
+const Playoffs = require("../playoffs.js");
 
 const root = path.join(__dirname, "..");
 const season = 2026;
@@ -56,13 +57,18 @@ const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const stadiums = extractObject(app, "STADIUMS");
 const teamNames = extractObject(app, "TEAM_NAMES");
 const games = read("games.csv");
+const teams = read("teams.csv");
 const stats = {};
 stats[season] = read(`stats_team_week_${season}.csv`);
 stats[season - 1] = read(`stats_team_week_${season - 1}.csv`);
 const injuries = {};
 injuries[season] = read(`injuries_${season}.csv`);
 
-const model = create({ games, stats, injuries, stadiums, teamNames });
+const model = create({ games, stats, injuries, stadiums, teamNames, teams });
+if (!Playoffs.seasonShape(season).spots) {
+  console.error("Playoff engine failed to load");
+  process.exit(1);
+}
 const slate = games.filter(g => +g.season === season && +g.week === week && g.game_type === "REG");
 if (slate.length !== 16) {
   console.error(`Expected 16 games, found ${slate.length}`);

@@ -1,8 +1,9 @@
-/* Sunday Scout pick model (v3). Plain JavaScript, no dependencies, works in the browser and in Node.
-   Everything is computed from free nflverse data: games.csv, team-week stats, injury reports.
+/* Sunday Scout pick model (v4). Plain JavaScript, no dependencies, works in the browser and in Node.
+   Everything is computed from free nflverse data: games.csv, teams.csv, team-week stats, injury reports.
    Only information available BEFORE a game is used (games from earlier weeks, the injury report at/before that week, rest days). */
 (function(root){
 'use strict';
+const Playoffs=(typeof module!=='undefined'&&module.exports)?require('./playoffs.js'):root.ScoutPlayoffs;
 const ALIAS={LAR:'LA',STL:'LA',SD:'LAC',OAK:'LV',WSH:'WAS',JAC:'JAX'};
 const norm=c=>{const u=String(c||'').trim().toUpperCase();return ALIAS[u]||u;};
 const num=v=>{if(v===null||v===undefined)return null;const s=String(v).trim();if(s===''||/^(NA|N\/A|NULL)$/i.test(s))return null;const n=Number(s);return Number.isFinite(n)?n:null;};
@@ -27,6 +28,7 @@ const DEFAULTS={
   qbOut:4.0, qbDoubtful:3.0, qbQuestionable:0.6,
   injCap:2.0, injStaleWeight:0.5,
   windHigh:20, windMid:15, windHighShrink:0.12, windMidShrink:0.06, precipShrink:0.06, weatherShrinkCap:0.15,
+  stakesElim:0.8, stakesLocked:0.5, // late-season playoff urgency; 2018–2025 backtest
   leanMin:1.5, pickMin:3, strongMin:5
 };
 const POS_W={QB:0.2,RB:0.15,FB:0,WR:0.2,TE:0.15,T:0.25,G:0.25,C:0.25,OL:0.25,OT:0.25,DE:0.25,DT:0.25,DL:0.25,EDGE:0.25,OLB:0.2,LB:0.15,ILB:0.15,MLB:0.15,CB:0.25,S:0.15,SS:0.15,FS:0.15,DB:0.2,K:0,P:0,LS:0};
@@ -42,6 +44,7 @@ function create(input){
   const names=input.teamNames||{};
   const nameOf=c=>names[c]||c;
   const nick=c=>{const n=nameOf(c);const p=String(n).split(' ');return p[p.length-1];};
+  const playoffs=Playoffs?Playoffs.create({games:input.games,teams:input.teams||[]}):null;
 
   /* ---- 1. completed regular-season games, plus the full schedule for lookups ---- */
   const allGames=[];const completed=[];
@@ -194,10 +197,11 @@ function create(input){
     if(rest+travel!==0){const f=rt/(rest+travel);rest*=f;travel*=f;}
     const ih=injuryPenalty(g.h,g.season,g.week),ia=injuryPenalty(g.a,g.season,g.week);
     const qb=ia.qb-ih.qb,inj=ia.other-ih.other;
-    const spread=ratingDiff+weather+hfa+rest+travel+qb+inj; // positive = home favored (same sign as nflverse spread_line)
+    const stakes=stakesAdj(g);
+    const spread=ratingDiff+weather+hfa+rest+travel+qb+inj+stakes.adj; // positive = home favored (same sign as nflverse spread_line)
     const vegas=g.line;
-    const out={id:g.id,season:g.season,week:g.week,home:g.h,away:g.a,spread,vegas,comp:Object.assign({},comp,{weather,hfa,rest,travel,qb,inj}),
-      info:{ratingH:H,ratingA:A,rankOff:R.rankOff,rankDef:R.rankDef,rankS:R.rankS,wx,ih,ia,neutral:g.neutral,games:R.games},edge:null,side:null,tier:'none',pick:null};
+    const out={id:g.id,season:g.season,week:g.week,home:g.h,away:g.a,spread,vegas,comp:Object.assign({},comp,{weather,hfa,rest,travel,qb,inj,stakes:stakes.adj}),
+      info:{ratingH:H,ratingA:A,rankOff:R.rankOff,rankDef:R.rankDef,rankS:R.rankS,wx,ih,ia,neutral:g.neutral,games:R.games,stakes},edge:null,side:null,tier:'none',pick:null};
     if(vegas!==null&&vegas!==undefined){
       out.edge=spread-vegas;const ae=Math.abs(out.edge);
       out.tier=ae>=cfg.strongMin?'Strong':ae>=cfg.pickMin?'Pick':ae>=cfg.leanMin?'Lean':'none';
@@ -225,13 +229,42 @@ function create(input){
     if(c.qb*dir>=0.4){const out=c.qb>0?away:home;const n=c.qb>0?I.ia.qbNote:I.ih.qbNote;add(c.qb,`${ nick(out)} QB ${ n||'is banged up'}`);}
     if(Math.abs(c.inj)>=0.4){const w=c.inj>0?away:home;const fl=(c.inj>0?I.ia:I.ih).flagged;add(c.inj,`${ nick(w)} have more injuries${ fl.length?' ('+fl.join(', ')+')':''}`);}
     if(c.weather*dir>=0.3&&I.wx.note)add(c.weather,`Bad weather (${ I.wx.note}) shrinks the favorite's edge`);
+    if(c.stakes*dir>=0.4&&I.stakes&&I.stakes.note)add(c.stakes,I.stakes.note);
     items.sort((a,b)=>b.pts-a.pts);const top=items.slice(0,3);const total=top.reduce((x,i)=>x+i.pts,0);const out=top.map(i=>i.text);
     if(out.length<2&&total<Math.abs(p.edge)*0.6)out.push("The model's overall rating gap is "+(Math.abs(p.spread)<Math.abs(p.vegas)?'smaller':'bigger')+" than the market's");
     return out;
   }
+  function urgencyTier(t){
+    if(!t)return null;
+    if(t.locked)return 'locked';
+    if(t.eliminated)return 'eliminated';
+    if(t.urgent)return 'urgent';
+    return 'neutral';
+  }
+  function stakesAdj(g){
+    const empty={adj:0,note:'',kind:null,home:null,away:null,active:false};
+    if(!playoffs)return empty;
+    const snap=playoffs.snapshot(g.season,g.week);
+    if(!snap.stakesActive)return empty;
+    const H=snap.teams[g.h],A=snap.teams[g.a];
+    if(!H||!A)return empty;
+    const ht=urgencyTier(H),at=urgencyTier(A);
+    let adj=0,kind=null,note='';
+    const apply=(urgentTeam,other,weight,kindName)=>{
+      adj=urgentTeam.team===g.h?weight:-weight;
+      kind=kindName;
+      const otherWord=urgencyTier(other)==='locked'?'are locked into their seed':'are eliminated';
+      note=`${nick(urgentTeam.team)} are fighting for playoff stakes (${urgentTeam.conf} #${urgentTeam.seed}, ${urgentTeam.label||'alive'}) while ${nick(other.team)} ${otherWord} (${other.conf} #${other.seed})`;
+    };
+    if(ht==='urgent'&&at==='eliminated')apply(H,A,cfg.stakesElim,'urgent-eliminated');
+    else if(at==='urgent'&&ht==='eliminated')apply(A,H,cfg.stakesElim,'urgent-eliminated');
+    else if(ht==='urgent'&&at==='locked')apply(H,A,cfg.stakesLocked,'urgent-locked');
+    else if(at==='urgent'&&ht==='locked')apply(A,H,cfg.stakesLocked,'urgent-locked');
+    return {adj,note,kind,home:H,away:A,active:true,homeTier:ht,awayTier:at};
+  }
   function pickText(p){if(!p||!p.pick)return null;return nameOf(p.pick.team)+' '+signed(p.pick.line);}
   function modelLineText(p){const s=p.spread;if(Math.abs(s)<0.25)return 'Pick\'em';const fav=s>0?p.home:p.away;return fav+' -'+Math.abs(s).toFixed(1);}
-  return {cfg,predict,ratingsAsOf,injuryReport,injuryPenalty,qbInfo,pickText,modelLineText,allGames,completed,tg};
+  return {cfg,predict,ratingsAsOf,injuryReport,injuryPenalty,qbInfo,pickText,modelLineText,allGames,completed,tg,playoffs,stakesAdj};
 }
 
 /* ---- scoring a set of predictions: W-L-P overall and by tier ---- */
