@@ -70,7 +70,11 @@ def main():
         raise SystemExit(f"Expected ESPN logos for NFL teams, found {len(logos)}")
 
     source = APP.read_text(encoding="utf-8")
-    for needle in ("data/games.csv", "API_SOURCES", "api.open-meteo.com", "archive-api.open-meteo.com", "localApi"):
+    if "playoffs.js" not in (ROOT / "index.html").read_text(encoding="utf-8"):
+        raise SystemExit("index.html is missing playoffs.js")
+    if not (ROOT / "playoffs.js").is_file():
+        raise SystemExit("playoffs.js is missing")
+    for needle in ("data/games.csv", "API_SOURCES", "api.open-meteo.com", "archive-api.open-meteo.com", "localApi", "Playoff Position"):
         if needle not in source:
             raise SystemExit(f"app.js is missing {needle}")
     if "never bet money you can't afford to lose" not in source:
