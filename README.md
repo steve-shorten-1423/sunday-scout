@@ -20,7 +20,7 @@ While the page is open it reloads the schedule every five minutes. On the public
 
 Double-click [Start Sunday Scout.bat](<Start Sunday Scout.bat>). It starts the local server and opens the dashboard. Leave the console window open; press Ctrl+C there to stop it.
 
-`server.py` serves the same `index.html`, `app.js`, `model.js`, and `styles.css` and proxies the nflverse files (and weather) the browser cannot always read directly. The proxy only allows the schedule, team logos, team stats, injury reports, and Open-Meteo. It also serves `data/odds.json` (or an empty odds snapshot if that file is absent). On `localhost` or `127.0.0.1`, the page uses that proxy when it answers, and otherwise reads `data/`. It needs only Python's standard library and an internet connection. To refresh local odds, set `ODDIZE_API_KEY` and run `python scripts/fetch_odds.py`.
+`server.py` serves the same `index.html`, `app.js`, `model.js`, and `styles.css` and proxies the nflverse files (and weather) the browser cannot always read directly. The proxy only allows the schedule, team logos, team stats, injury reports, and Open-Meteo. For the Odds Board it downloads the published snapshot at [data/odds.json](https://steve-shorten-1423.github.io/sunday-scout/data/odds.json) (15-second timeout, five-minute cache). That needs no Oddize key on this PC. If the download fails, it reuses the last good copy, then a local `data/odds.json` if one is present, then an empty snapshot. On `localhost` or `127.0.0.1`, the page uses that proxy when it answers, and otherwise reads `data/`. It needs only Python's standard library and an internet connection.
 
 If PowerShell says `py` is not recognized, run Python using its installed path:
 

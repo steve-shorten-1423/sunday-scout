@@ -30,6 +30,8 @@ jobs:
         run: node scripts/check_playoffs.cjs
       - name: Check Oddize odds normalization
         run: python scripts/check_odds.py
+      - name: Check local odds feed fallback
+        run: python scripts/check_local_odds.py
 
   build:
     needs: test

@@ -4,7 +4,9 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
 import sys
+import tempfile
 import threading
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, urlopen
@@ -13,6 +15,13 @@ import webbrowser
 
 ROOT = Path(__file__).resolve().parent
 ODDS_PATH = ROOT / "data" / "odds.json"
+# The published GitHub Pages snapshot. The local runtime copy has no data folder
+# and no Oddize key, so the Odds Board reads the same file the public site uses.
+PUBLIC_ODDS_URL = "https://steve-shorten-1423.github.io/sunday-scout/data/odds.json"
+ODDS_TIMEOUT = 15
+ODDS_CACHE_TTL = 300
+ODDS_MAX_BYTES = 2_000_000
+ODDS_DISK_CACHE = Path(tempfile.gettempdir()) / "sunday-scout-odds-cache.json"
 EMPTY_ODDS = {
     "fetched_at": None,
     "source": "oddize",
@@ -26,6 +35,90 @@ TEAMS_URL = "https://raw.githubusercontent.com/nflverse/nflverse-pbp/master/team
 STATS_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_{season}.csv"
 INJURIES_URL = "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_{season}.csv"
 WEATHER_CACHE = {}
+ODDS_CACHE = {"expires": 0.0, "content": None}
+ODDS_CACHE_LOCK = threading.Lock()
+
+
+def parse_odds_bytes(content):
+    payload = json.loads(content.decode("utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("events"), list):
+        raise ValueError("Odds snapshot is missing an events list")
+    return payload
+
+
+def read_odds_file(path):
+    if not path.is_file():
+        return None
+    try:
+        content = path.read_bytes()
+        parse_odds_bytes(content)
+        return content
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        return None
+
+
+def write_odds_disk_cache(content):
+    try:
+        ODDS_DISK_CACHE.write_bytes(content)
+    except OSError:
+        pass
+
+
+def fetch_public_odds():
+    request = Request(
+        PUBLIC_ODDS_URL,
+        headers={"User-Agent": "SundayScout-local/1.0", "Accept": "application/json"},
+    )
+    with urlopen(request, timeout=ODDS_TIMEOUT) as response:
+        content = response.read(ODDS_MAX_BYTES + 1)
+    if len(content) > ODDS_MAX_BYTES:
+        raise ValueError("Public odds snapshot is too large")
+    parse_odds_bytes(content)
+    return content
+
+
+def cached_odds_bytes(*, allow_stale=False):
+    now = time.time()
+    with ODDS_CACHE_LOCK:
+        content = ODDS_CACHE["content"]
+        expires = ODDS_CACHE["expires"]
+    if content and (allow_stale or expires > now):
+        return content
+    return None
+
+
+def store_odds_cache(content):
+    with ODDS_CACHE_LOCK:
+        ODDS_CACHE["content"] = content
+        ODDS_CACHE["expires"] = time.time() + ODDS_CACHE_TTL
+    write_odds_disk_cache(content)
+
+
+def load_odds_bytes():
+    """Return the Odds Board snapshot for the local server.
+
+    Prefer the live public GitHub Pages feed so a runtime-only install with no
+    data/ folder still matches the published site. Cache successful downloads,
+    and if the network is down fall back to the last good copy or a local file.
+    """
+    fresh = cached_odds_bytes()
+    if fresh:
+        return fresh
+    try:
+        content = fetch_public_odds()
+        store_odds_cache(content)
+        return content
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError, UnicodeDecodeError, json.JSONDecodeError):
+        stale = cached_odds_bytes(allow_stale=True)
+        if stale:
+            return stale
+        disk = read_odds_file(ODDS_DISK_CACHE)
+        if disk:
+            return disk
+        local = read_odds_file(ODDS_PATH)
+        if local:
+            return local
+        return json.dumps(EMPTY_ODDS).encode("utf-8")
 
 
 class SundayScoutHandler(SimpleHTTPRequestHandler):
@@ -33,14 +126,7 @@ class SundayScoutHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def send_odds(self):
-        if ODDS_PATH.is_file():
-            try:
-                content = ODDS_PATH.read_bytes()
-                json.loads(content.decode("utf-8"))
-            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-                content = json.dumps(EMPTY_ODDS).encode("utf-8")
-        else:
-            content = json.dumps(EMPTY_ODDS).encode("utf-8")
+        content = load_odds_bytes()
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(content)))

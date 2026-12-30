@@ -37,6 +37,7 @@ jobs:
           node scripts/check_picks.cjs
           node scripts/check_playoffs.cjs
           python scripts/check_odds.py
+          python scripts/check_local_odds.py
       - name: Store the snapshot in the repo
         run: |
           git config user.name "github-actions[bot]"
