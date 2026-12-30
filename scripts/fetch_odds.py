@@ -79,12 +79,20 @@ TEAM_ALIASES = {
     "TB": "TB",
     "ARZ": "ARI",
     "ARI": "ARI",
+    "CRD": "ARI",
     "BLT": "BAL",
+    "RAV": "BAL",
     "BAL": "BAL",
     "CLV": "CLE",
     "CLE": "CLE",
     "HST": "HOU",
+    "HTX": "HOU",
     "HOU": "HOU",
+    "CLT": "IND",
+    "IND": "IND",
+    "RAI": "LV",
+    "OTI": "TEN",
+    "TEN": "TEN",
 }
 
 

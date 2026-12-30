@@ -167,6 +167,15 @@ def check_aliases():
         "LV": "LV",
         "STL": "LA",
         "SD": "LAC",
+        "RAV": "BAL",
+        "BLT": "BAL",
+        "CLT": "IND",
+        "OTI": "TEN",
+        "CRD": "ARI",
+        "RAI": "LV",
+        "HTX": "HOU",
+        "RAM": "LA",
+        "SDG": "LAC",
     }
     for raw, expected in cases.items():
         got = fetch_odds.normalize_team(raw)
@@ -275,6 +284,171 @@ def check_missing_key_and_errors():
             fail("Network errors should preserve an existing odds.json")
 
 
+def check_oddize_schedule_aliases():
+    games = [
+        {
+            "game_id": "2026_17_BAL_CIN",
+            "season": "2026",
+            "week": "17",
+            "game_type": "REG",
+            "gameday": "2026-12-31",
+            "away_team": "BAL",
+            "home_team": "CIN",
+            "away_score": "",
+            "home_score": "",
+        },
+        {
+            "game_id": "2026_17_IND_CLE",
+            "season": "2026",
+            "week": "17",
+            "game_type": "REG",
+            "gameday": "2027-01-03",
+            "away_team": "IND",
+            "home_team": "CLE",
+            "away_score": "",
+            "home_score": "",
+        },
+        {
+            "game_id": "2026_17_HOU_GB",
+            "season": "2026",
+            "week": "17",
+            "game_type": "REG",
+            "gameday": "2027-01-04",
+            "away_team": "HOU",
+            "home_team": "GB",
+            "away_score": "",
+            "home_score": "",
+        },
+        {
+            "game_id": "2026_17_LV_ARI",
+            "season": "2026",
+            "week": "17",
+            "game_type": "REG",
+            "gameday": "2027-01-03",
+            "away_team": "LV",
+            "home_team": "ARI",
+            "away_score": "",
+            "home_score": "",
+        },
+        {
+            "game_id": "2026_17_PIT_TEN",
+            "season": "2026",
+            "week": "17",
+            "game_type": "REG",
+            "gameday": "2027-01-03",
+            "away_team": "PIT",
+            "home_team": "TEN",
+            "away_score": "",
+            "home_score": "",
+        },
+    ]
+    payload = {
+        "events": [
+            {
+                "event_id": "202612310CIN",
+                "team1": "RAV",
+                "team2": "CIN",
+                "start_date": "2026-12-31T20:15:00-05:00",
+                "odds": [
+                    price("dk", "s", "RAV", 10.5, "-110", 7.0, "-115", 1_767_200_000, "DraftKings"),
+                    price("dk", "s", "CIN", -10.5, "-110", -7.0, "-104", 1_767_200_000, "DraftKings"),
+                ],
+            },
+            {
+                "event_id": "202701030CLE",
+                "team1": "CLT",
+                "team2": "CLE",
+                "start_date": "2027-01-03T13:00:00-05:00",
+                "odds": [price("dk", "ml", "CLT", None, "+120", None, "+110", 1_767_300_000, "DraftKings")],
+            },
+            {
+                "event_id": "202701040GNB",
+                "team1": "HTX",
+                "team2": "GB",
+                "start_date": "2027-01-04T20:15:00-05:00",
+                "odds": [price("dk", "ml", "HTX", None, "+105", None, "+100", 1_767_400_000, "DraftKings")],
+            },
+            {
+                "event_id": "202701030CRD",
+                "team1": "RAI",
+                "team2": "CRD",
+                "start_date": "2027-01-03T16:05:00-05:00",
+                "odds": [price("dk", "ml", "RAI", None, "+140", None, "+130", 1_767_350_000, "DraftKings")],
+            },
+            {
+                "event_id": "202701030OTI",
+                "team1": "PIT",
+                "team2": "OTI",
+                "start_date": "2027-01-03T13:00:00-05:00",
+                "odds": [price("dk", "ml", "OTI", None, "+150", None, "+145", 1_767_310_000, "DraftKings")],
+            },
+        ]
+    }
+    snapshot = fetch_odds.normalize_payload(payload, games, fetched_at="2026-12-30T18:35:33Z")
+    by_id = {event["event_id"]: event for event in snapshot["events"]}
+    bengals = by_id["202612310CIN"]
+    if bengals.get("away_team") != "BAL" or bengals.get("home_team") != "CIN":
+        fail(f"RAV/CIN did not normalize to BAL/CIN: {bengals}")
+    if bengals.get("game_id") != "2026_17_BAL_CIN" or bengals.get("week") != 17 or bengals.get("season") != 2026:
+        fail(f"Thursday night Ravens-Bengals game was not matched to week 17: {bengals}")
+    if bengals.get("gameday") != "2026-12-31":
+        fail(f"Thursday night kickoff should stay on the Eastern date, got {bengals.get('gameday')}")
+    if bengals["books"]["dk"]["spread"]["away"]["line"] != 10.5:
+        fail("Ravens spread prices were dropped after aliasing RAV to BAL")
+
+    expected = {
+        "202701030CLE": ("IND", "CLE", "2026_17_IND_CLE"),
+        "202701040GNB": ("HOU", "GB", "2026_17_HOU_GB"),
+        "202701030CRD": ("LV", "ARI", "2026_17_LV_ARI"),
+        "202701030OTI": ("PIT", "TEN", "2026_17_PIT_TEN"),
+    }
+    for event_id, (away, home, game_id) in expected.items():
+        event = by_id[event_id]
+        if event.get("away_team") != away or event.get("home_team") != home or event.get("game_id") != game_id:
+            fail(f"{event_id} did not match the nflverse schedule: {event}")
+        if event.get("week") != 17:
+            fail(f"{event_id} should be week 17 after alias matching, got {event.get('week')}")
+
+
+def check_saved_snapshot_matches_schedule():
+    games = fetch_odds.load_games()
+    payload = json.loads((ROOT / "data" / "odds.json").read_text(encoding="utf-8"))
+    unmatched = []
+    for event in payload.get("events") or []:
+        matched = fetch_odds.match_game(event.get("away_team"), event.get("home_team"), event.get("start_date"), games)
+        if not matched:
+            unmatched.append(f"{event.get('away_team')}@{event.get('home_team')} {event.get('start_date')}")
+            continue
+        if matched.get("game_id") == "2026_17_BAL_CIN":
+            if fetch_odds.normalize_team(event.get("away_team")) != "BAL" or fetch_odds.normalize_team(event.get("home_team")) != "CIN":
+                fail("Saved Bengals Thursday night odds did not normalize to BAL @ CIN")
+    if unmatched:
+        fail("Saved odds.json events could not be matched to games.csv: " + "; ".join(unmatched))
+    for event in payload.get("events") or []:
+        home = fetch_odds.normalize_team(event.get("home_team"))
+        away = fetch_odds.normalize_team(event.get("away_team"))
+        day = str(event.get("gameday") or "")
+        if {away, home} == {"BAL", "CIN"} and day == "2026-12-31":
+            matched = fetch_odds.match_game(event.get("away_team"), event.get("home_team"), event.get("start_date"), games)
+            if not matched or matched.get("game_id") != "2026_17_BAL_CIN":
+                fail("Saved Bengals Thursday night odds did not match 2026_17_BAL_CIN")
+
+
+def check_frontend_aliases():
+    source = (ROOT / "app.js").read_text(encoding="utf-8").replace(" ", "")
+    missing = []
+    for alias, canonical in fetch_odds.TEAM_ALIASES.items():
+        if alias == canonical:
+            continue
+        needle = f"'{alias}':'{canonical}'"
+        if needle not in source:
+            missing.append(f"{alias}->{canonical}")
+    if missing:
+        fail("app.js normalizedCode is missing Oddize aliases: " + ", ".join(missing))
+    if "functionoddsTeams(" not in source:
+        fail("app.js should display Odds Board teams with nflverse codes")
+
+
 def check_cli_missing_key():
     env = os.environ.copy()
     env.pop("ODDIZE_API_KEY", None)
@@ -289,6 +463,9 @@ def check_cli_missing_key():
 def main():
     check_aliases()
     check_normalization()
+    check_oddize_schedule_aliases()
+    check_saved_snapshot_matches_schedule()
+    check_frontend_aliases()
     check_missing_key_and_errors()
     check_cli_missing_key()
     print("Oddize normalization checks passed")
