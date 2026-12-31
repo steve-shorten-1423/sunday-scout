@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31T06:50:39Z",
+  "fetched_at": "2026-12-31T12:40:54Z",
   "source": "oddize",
   "status": "ok",
   "books": [
@@ -78,11 +78,11 @@
           },
           "moneyline": {
             "home": {
-              "odds": -581,
+              "odds": -596,
               "open_odds": -326
             },
             "away": {
-              "odds": 435,
+              "odds": 444,
               "open_odds": 263
             }
           },
@@ -90,13 +90,13 @@
             "over": {
               "line": 51.5,
               "open_line": 50.5,
-              "odds": -112,
+              "odds": -110,
               "open_odds": -110
             },
             "under": {
               "line": 51.5,
               "open_line": 50.5,
-              "odds": -107,
+              "odds": -109,
               "open_odds": -110
             }
           }
@@ -168,15 +168,15 @@
           },
           "total": {
             "over": {
-              "line": 51.5,
+              "line": 52,
               "open_line": 50.5,
-              "odds": -110,
+              "odds": -108,
               "open_odds": -110
             },
             "under": {
-              "line": 51.5,
+              "line": 52,
               "open_line": 50.5,
-              "odds": -108,
+              "odds": -110,
               "open_odds": -108
             }
           }
@@ -346,13 +346,13 @@
             "home": {
               "line": -11.5,
               "open_line": -7,
-              "odds": -110,
+              "odds": -105,
               "open_odds": -110
             },
             "away": {
               "line": 11.5,
               "open_line": 7,
-              "odds": -110,
+              "odds": -115,
               "open_odds": -110
             }
           },
@@ -523,11 +523,11 @@
           },
           "moneyline": {
             "home": {
-              "odds": -310,
+              "odds": -300,
               "open_odds": -460
             },
             "away": {
-              "odds": 250,
+              "odds": 245,
               "open_odds": 360
             }
           },
@@ -535,13 +535,13 @@
             "over": {
               "line": 43.5,
               "open_line": 46.5,
-              "odds": -112,
+              "odds": -115,
               "open_odds": -110
             },
             "under": {
               "line": 43.5,
               "open_line": 46.5,
-              "odds": -108,
+              "odds": -105,
               "open_odds": -110
             }
           }
@@ -551,7 +551,7 @@
             "home": {
               "line": -6.5,
               "open_line": -7.5,
-              "odds": -110,
+              "odds": -112,
               "open_odds": -105
             },
             "away": {
@@ -581,7 +581,7 @@
             "under": {
               "line": 43.5,
               "open_line": 46,
-              "odds": -110,
+              "odds": -108,
               "open_odds": -108
             }
           }
@@ -695,13 +695,13 @@
             "over": {
               "line": 44,
               "open_line": 45.5,
-              "odds": 102,
+              "odds": -101,
               "open_odds": -108
             },
             "under": {
               "line": 44,
               "open_line": 45.5,
-              "odds": -119,
+              "odds": -116,
               "open_odds": -108
             }
           }
@@ -751,13 +751,13 @@
             "home": {
               "line": -6.5,
               "open_line": -7,
-              "odds": -110,
+              "odds": -115,
               "open_odds": -115
             },
             "away": {
               "line": 6.5,
               "open_line": 7,
-              "odds": -110,
+              "odds": -105,
               "open_odds": -105
             }
           },
@@ -815,13 +815,13 @@
             "over": {
               "line": 43.5,
               "open_line": 45.5,
-              "odds": -108,
+              "odds": -110,
               "open_odds": -110
             },
             "under": {
               "line": 43.5,
               "open_line": 45.5,
-              "odds": -112,
+              "odds": -110,
               "open_odds": -110
             }
           }
@@ -900,13 +900,13 @@
             "over": {
               "line": 43.5,
               "open_line": 45.5,
-              "odds": -106,
+              "odds": -110,
               "open_odds": -110
             },
             "under": {
               "line": 43.5,
               "open_line": 45.5,
-              "odds": -114,
+              "odds": -109,
               "open_odds": -110
             }
           }
@@ -954,7 +954,7 @@
         "mgm": {
           "spread": {
             "away": {
-              "odds": -108,
+              "odds": -105,
               "open_odds": -105,
               "line": -7.5,
               "open_line": -8.5
@@ -962,7 +962,7 @@
             "home": {
               "line": 7.5,
               "open_line": 8.5,
-              "odds": -110,
+              "odds": -112,
               "open_odds": -112
             }
           },
@@ -972,7 +972,7 @@
               "open_odds": -475
             },
             "home": {
-              "odds": 320,
+              "odds": 310,
               "open_odds": 360
             }
           },
@@ -980,13 +980,13 @@
             "over": {
               "line": 43.5,
               "open_line": 46,
-              "odds": -108,
+              "odds": -110,
               "open_odds": -108
             },
             "under": {
               "line": 43.5,
               "open_line": 46,
-              "odds": -110,
+              "odds": -108,
               "open_odds": -110
             }
           }
@@ -996,13 +996,13 @@
             "away": {
               "line": -7.5,
               "open_line": -7.5,
-              "odds": -111,
+              "odds": -109,
               "open_odds": -110
             },
             "home": {
               "line": 7.5,
               "open_line": 7.5,
-              "odds": -109,
+              "odds": -111,
               "open_odds": -110
             }
           },
@@ -1020,13 +1020,13 @@
             "over": {
               "line": 43.5,
               "open_line": 45.5,
-              "odds": -109,
+              "odds": -111,
               "open_odds": -110
             },
             "under": {
               "line": 43.5,
               "open_line": 45.5,
-              "odds": -111,
+              "odds": -109,
               "open_odds": -110
             }
           }
@@ -1076,23 +1076,23 @@
             "away": {
               "line": -7.5,
               "open_line": -8.5,
-              "odds": -108,
+              "odds": -105,
               "open_odds": 100
             },
             "home": {
               "line": 7.5,
               "open_line": 8.5,
-              "odds": -104,
+              "odds": -107,
               "open_odds": -112
             }
           },
           "moneyline": {
             "away": {
-              "odds": -383,
+              "odds": -378,
               "open_odds": -384
             },
             "home": {
-              "odds": 311,
+              "odds": 307,
               "open_odds": 311
             }
           },
@@ -1196,13 +1196,13 @@
             "away": {
               "line": -7.5,
               "open_line": -7.5,
-              "odds": -112,
+              "odds": -108,
               "open_odds": -112
             },
             "home": {
               "line": 7.5,
               "open_line": 7.5,
-              "odds": -108,
+              "odds": -112,
               "open_odds": -108
             }
           },
@@ -1293,11 +1293,11 @@
           },
           "moneyline": {
             "away": {
-              "odds": -1600,
+              "odds": -1500,
               "open_odds": -1600
             },
             "home": {
-              "odds": 910,
+              "odds": 870,
               "open_odds": 900
             }
           },
@@ -1692,17 +1692,17 @@
             "away": {
               "line": 6,
               "open_line": 5.5,
-              "odds": -110,
+              "odds": -109,
               "open_odds": -110
             }
           },
           "moneyline": {
             "home": {
-              "odds": -274,
+              "odds": -277,
               "open_odds": -229
             },
             "away": {
-              "odds": 225,
+              "odds": 227,
               "open_odds": 191
             }
           },
@@ -1772,7 +1772,7 @@
             "away": {
               "line": 6,
               "open_line": 6,
-              "odds": -110,
+              "odds": -108,
               "open_odds": -108
             }
           },
@@ -1790,13 +1790,13 @@
             "over": {
               "line": 41,
               "open_line": 40.5,
-              "odds": -108,
+              "odds": -110,
               "open_odds": -110
             },
             "under": {
               "line": 41,
               "open_line": 40.5,
-              "odds": -110,
+              "odds": -108,
               "open_odds": -108
             }
           }
@@ -1868,13 +1868,13 @@
           },
           "total": {
             "over": {
-              "line": 40.5,
+              "line": 41.5,
               "open_line": 39.5,
               "odds": -110,
               "open_odds": -110
             },
             "under": {
-              "line": 40.5,
+              "line": 41.5,
               "open_line": 39.5,
               "odds": -110,
               "open_odds": -110
@@ -2028,15 +2028,15 @@
           },
           "total": {
             "over": {
-              "line": 41,
+              "line": 41.5,
               "open_line": 40,
-              "odds": -115,
+              "odds": -112,
               "open_odds": -110
             },
             "under": {
-              "line": 41,
+              "line": 41.5,
               "open_line": 40,
-              "odds": -105,
+              "odds": -108,
               "open_odds": -110
             }
           }
@@ -2581,23 +2581,23 @@
             "home": {
               "line": 2.5,
               "open_line": -1.5,
-              "odds": -106,
+              "odds": -110,
               "open_odds": -105
             },
             "away": {
               "line": -2.5,
               "open_line": 1.5,
-              "odds": -113,
+              "odds": -109,
               "open_odds": -114
             }
           },
           "moneyline": {
             "home": {
-              "odds": 120,
+              "odds": 115,
               "open_odds": -119
             },
             "away": {
-              "odds": -142,
+              "odds": -136,
               "open_odds": 101
             }
           },
@@ -2661,13 +2661,13 @@
             "home": {
               "line": 2.5,
               "open_line": 2.5,
-              "odds": -108,
+              "odds": -110,
               "open_odds": -102
             },
             "away": {
               "line": -2.5,
               "open_line": -2.5,
-              "odds": -110,
+              "odds": -108,
               "open_odds": -115
             }
           },
@@ -2677,7 +2677,7 @@
               "open_odds": 120
             },
             "away": {
-              "odds": -140,
+              "odds": -135,
               "open_odds": -145
             }
           },
@@ -2725,13 +2725,13 @@
             "over": {
               "line": 45.5,
               "open_line": 44.5,
-              "odds": -106,
+              "odds": -109,
               "open_odds": -115
             },
             "under": {
               "line": 45.5,
               "open_line": 44.5,
-              "odds": -114,
+              "odds": -111,
               "open_odds": -105
             }
           }
@@ -2779,11 +2779,11 @@
         "pin": {
           "moneyline": {
             "home": {
-              "odds": 121,
+              "odds": 116,
               "open_odds": 129
             },
             "away": {
-              "odds": -137,
+              "odds": -131,
               "open_odds": -146
             }
           },
@@ -2791,13 +2791,13 @@
             "home": {
               "line": 3,
               "open_line": 2.5,
-              "odds": -126,
+              "odds": -132,
               "open_odds": 101
             },
             "away": {
               "line": -3,
               "open_line": -2.5,
-              "odds": 112,
+              "odds": 117,
               "open_odds": -114
             }
           },
@@ -2833,7 +2833,7 @@
           },
           "moneyline": {
             "home": {
-              "odds": 117,
+              "odds": 118,
               "open_odds": -125
             },
             "away": {
@@ -2843,15 +2843,15 @@
           },
           "total": {
             "over": {
-              "line": 44.5,
+              "line": 46.5,
               "open_line": 44.5,
-              "odds": -117,
+              "odds": -113,
               "open_odds": -115
             },
             "under": {
-              "line": 44.5,
+              "line": 46.5,
               "open_line": 44.5,
-              "odds": -106,
+              "odds": -117,
               "open_odds": -106
             }
           }
@@ -3002,7 +3002,7 @@
               "open_odds": -143
             },
             "away": {
-              "odds": 134,
+              "odds": 133,
               "open_odds": 121
             }
           },
@@ -3066,7 +3066,7 @@
             "home": {
               "line": -3,
               "open_line": -2.5,
-              "odds": 100,
+              "odds": -102,
               "open_odds": -110
             },
             "away": {
@@ -3186,7 +3186,7 @@
             "home": {
               "line": -3,
               "open_line": -3,
-              "odds": 107,
+              "odds": 106,
               "open_odds": -106
             },
             "away": {
@@ -3198,11 +3198,11 @@
           },
           "moneyline": {
             "home": {
-              "odds": -147,
+              "odds": -148,
               "open_odds": -161
             },
             "away": {
-              "odds": 130,
+              "odds": 131,
               "open_odds": 142
             }
           },
@@ -3210,13 +3210,13 @@
             "over": {
               "line": 53.5,
               "open_line": 53.5,
-              "odds": -108,
+              "odds": -111,
               "open_odds": -105
             },
             "under": {
               "line": 53.5,
               "open_line": 53.5,
-              "odds": -108,
+              "odds": -105,
               "open_odds": -111
             }
           }
@@ -3330,13 +3330,13 @@
             "over": {
               "line": 53.5,
               "open_line": 53.5,
-              "odds": -110,
+              "odds": -112,
               "open_odds": -110
             },
             "under": {
               "line": 53.5,
               "open_line": 53.5,
-              "odds": -110,
+              "odds": -108,
               "open_odds": -110
             }
           }
@@ -3455,13 +3455,13 @@
             "over": {
               "line": 38.5,
               "open_line": 40.5,
-              "odds": -105,
+              "odds": -108,
               "open_odds": -115
             },
             "under": {
               "line": 38.5,
               "open_line": 40.5,
-              "odds": -115,
+              "odds": -112,
               "open_odds": -105
             }
           }
@@ -3471,13 +3471,13 @@
             "home": {
               "line": 2.5,
               "open_line": 2,
-              "odds": -108,
+              "odds": -110,
               "open_odds": -110
             },
             "away": {
               "line": -2.5,
               "open_line": -2,
-              "odds": -110,
+              "odds": -108,
               "open_odds": -108
             }
           },
@@ -3535,13 +3535,13 @@
             "over": {
               "line": 38.5,
               "open_line": 40.5,
-              "odds": -105,
+              "odds": -107,
               "open_odds": -115
             },
             "under": {
               "line": 38.5,
               "open_line": 40.5,
-              "odds": -115,
+              "odds": -113,
               "open_odds": -105
             }
           }
@@ -3796,23 +3796,23 @@
             "home": {
               "line": 3.5,
               "open_line": 3.5,
-              "odds": -117,
+              "odds": -110,
               "open_odds": -110
             },
             "away": {
               "line": -3.5,
               "open_line": -3.5,
-              "odds": -103,
+              "odds": -109,
               "open_odds": -110
             }
           },
           "moneyline": {
             "home": {
-              "odds": 154,
+              "odds": 163,
               "open_odds": 161
             },
             "away": {
-              "odds": -183,
+              "odds": -195,
               "open_odds": -192
             }
           },
@@ -3876,13 +3876,13 @@
             "home": {
               "line": 3.5,
               "open_line": 4,
-              "odds": -112,
+              "odds": -110,
               "open_odds": -112
             },
             "away": {
               "line": -3.5,
               "open_line": -4,
-              "odds": -105,
+              "odds": -108,
               "open_odds": -105
             }
           },
@@ -3916,23 +3916,23 @@
             "home": {
               "line": 3.5,
               "open_line": 3.5,
-              "odds": -113,
+              "odds": -111,
               "open_odds": -110
             },
             "away": {
               "line": -3.5,
               "open_line": -3.5,
-              "odds": -107,
+              "odds": -109,
               "open_odds": -110
             }
           },
           "moneyline": {
             "home": {
-              "odds": 161,
+              "odds": 163,
               "open_odds": 155
             },
             "away": {
-              "odds": -192,
+              "odds": -196,
               "open_odds": -185
             }
           },
@@ -3996,23 +3996,23 @@
             "home": {
               "line": 3.5,
               "open_line": 3.5,
-              "odds": -108,
+              "odds": -107,
               "open_odds": -114
             },
             "away": {
               "line": -3.5,
               "open_line": -3.5,
-              "odds": -104,
+              "odds": -105,
               "open_odds": 101
             }
           },
           "moneyline": {
             "home": {
-              "odds": 168,
+              "odds": 169,
               "open_odds": 156
             },
             "away": {
-              "odds": -192,
+              "odds": -195,
               "open_odds": -178
             }
           },
@@ -4036,23 +4036,23 @@
             "home": {
               "line": 3.5,
               "open_line": 3.5,
-              "odds": -120,
+              "odds": -108,
               "open_odds": -113
             },
             "away": {
               "line": -3.5,
               "open_line": -3.5,
-              "odds": -104,
+              "odds": -114,
               "open_odds": -108
             }
           },
           "moneyline": {
             "home": {
-              "odds": 148,
+              "odds": 163,
               "open_odds": 160
             },
             "away": {
-              "odds": -182,
+              "odds": -205,
               "open_odds": -195
             }
           },
@@ -4213,11 +4213,11 @@
           },
           "moneyline": {
             "home": {
-              "odds": 220,
+              "odds": 219,
               "open_odds": 137
             },
             "away": {
-              "odds": -268,
+              "odds": -267,
               "open_odds": -163
             }
           },
@@ -4606,13 +4606,13 @@
             "home": {
               "line": -5.5,
               "open_line": -3.5,
-              "odds": -111,
+              "odds": -113,
               "open_odds": -110
             },
             "away": {
               "line": 5.5,
               "open_line": 3.5,
-              "odds": -108,
+              "odds": -106,
               "open_odds": -110
             }
           },
@@ -4726,13 +4726,13 @@
             "home": {
               "line": -5.5,
               "open_line": -3.5,
-              "odds": -110,
+              "odds": -112,
               "open_odds": -110
             },
             "away": {
               "line": 5.5,
               "open_line": 3.5,
-              "odds": -110,
+              "odds": -108,
               "open_odds": -110
             }
           },
@@ -4910,13 +4910,13 @@
             "over": {
               "line": 50.5,
               "open_line": 51.5,
-              "odds": -115,
+              "odds": -110,
               "open_odds": -110
             },
             "under": {
               "line": 50.5,
               "open_line": 51.5,
-              "odds": -105,
+              "odds": -110,
               "open_odds": -110
             }
           }
@@ -5011,13 +5011,13 @@
             "over": {
               "line": 41.5,
               "open_line": 46.5,
-              "odds": -107,
+              "odds": -105,
               "open_odds": -109
             },
             "under": {
               "line": 41.5,
               "open_line": 46.5,
-              "odds": -112,
+              "odds": -114,
               "open_odds": -110
             }
           },
@@ -5101,6 +5101,20 @@
               "open_odds": -110
             }
           },
+          "spread": {
+            "away": {
+              "line": 16.5,
+              "open_line": 17.5,
+              "odds": -105,
+              "open_odds": -112
+            },
+            "home": {
+              "line": -16.5,
+              "open_line": -17.5,
+              "odds": -112,
+              "open_odds": -105
+            }
+          },
           "moneyline": {
             "away": {
               "odds": 1100,
@@ -5109,20 +5123,6 @@
             "home": {
               "odds": -2000,
               "open_odds": -2000
-            }
-          },
-          "spread": {
-            "away": {
-              "line": 17,
-              "open_line": 17.5,
-              "odds": -112,
-              "open_odds": -112
-            },
-            "home": {
-              "line": -17,
-              "open_line": -17.5,
-              "odds": -105,
-              "open_odds": -105
             }
           }
         },
